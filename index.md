@@ -5,15 +5,14 @@ title: MumbleGen Documentation
 
 [Home](./) · [API reference](api.html) · Support: [Discord](https://discord.gg/VNmNpzVAEB)
 
-Version 1.0 · Unreal Engine 5.8 · Windows (Win64)
+Version 1.0 · Unreal Engine 5.6, 5.7 and 5.8 · Windows (Win64)
 
 Free Windows demo: [MumbleGen_Demo_Win64_v1.0.zip](https://github.com/enquel/MumbleGen-Demo/releases/tag/v1.0)
 
 ---
-
 MumbleGen gives your characters a gibberish voice. Each letter of a line becomes a short syllable, played through a MetaSound with pitch, speed, variance, moods, punctuation pauses and letter skipping. While a character talks, its voice drives visuals: a glowing material, Niagara parameters, a mouth that opens and closes, a nodding head and typewriter subtitles that stay in sync with the syllables. Every speaker is its own component, so any number of characters can talk at the same time.
 
-Platform: Windows (Win64), Unreal Engine 5.8. Full C++ source is included; everything is exposed to Blueprint.
+Platform: Windows (Win64), Unreal Engine 5.6, 5.7 and 5.8. Full C++ source is included; everything is exposed to Blueprint.
 
 ## Two-minute demo
 
@@ -125,18 +124,27 @@ C++ users can call the same code: `FMumbleOfflineRenderer` (render, export, batc
 - **New sample set from your recordings**: record a few seconds of mumbling or nonsense words per file, then use **Make Set From Recordings** in the Studio. Or build a **Mumble Sample Set** by hand: add short waves and press **Analyze** so each syllable gets its envelope, length and pitch.
 - **Your own MetaSound voice source** needs these inputs: `WaveA`, `WaveB` (Wave Asset), `PlayA`, `PlayB` (Trigger), `PitchA`, `PitchB` (Float, semitones), `GainA`, `GainB` (Float) and `Effect` (Float, 0 to 1). The speaker alternates between the A and B players so a syllable can ring while the next starts. Open one of the shipped sources to see the pattern.
 
-## StoryCore bridge (Extras)
+## Add-on downloads
 
-`Extras/MumbleGenStoryCore` connects MumbleGen to the StoryCore dialogue plugin. Copy the folder into your project's `Plugins` folder (next to `MumbleGen` and `StoryCore`) and enable it.
+Two optional add-ons connect MumbleGen to other plugins. They are free, come with full C++ source, and need MumbleGen plus the plugin they connect to. Unzip the folder into your project's `Plugins` folder and enable it.
+
+| Add-on | Needs | Download |
+|---|---|---|
+| MumbleGenStoryCore | StoryCore | [UE 5.6](downloads/MumbleGenStoryCore_1.0.0_UE5.6.zip) · [UE 5.7](downloads/MumbleGenStoryCore_1.0.0_UE5.7.zip) · [UE 5.8](downloads/MumbleGenStoryCore_1.0.0_UE5.8.zip) |
+| MumbleGenSynthVox | SynthVox | [UE 5.8](downloads/MumbleGenSynthVox_1.0.0_UE5.8.zip) |
+
+## StoryCore bridge (separate download)
+
+`MumbleGenStoryCore` is a small separate plugin that connects MumbleGen to the StoryCore dialogue plugin. It is not part of this package: get it from [Add-on downloads](#add-on-downloads). Copy the folder into your project's `Plugins` folder and enable it. MumbleGen and StoryCore must be installed.
 
 - When a dialogue line starts, the speaking actor's Mumble Speaker mumbles the line text. Actors without one get a speaker added (can be turned off).
 - The line ends when the mumble ends, plus StoryCore's **Voice Line Extra Seconds**, the way voice-over lines work. To do this the bridge switches StoryCore's **Auto Advance Npc Lines** off while it is linked and ends lines itself; the setting is restored when the link ends. Lines with **Manual** duration still wait for the player. If Auto Advance Npc Lines was off already, lines wait for the player as before.
 - Skipping a line stops its mumble; ending the dialogue stops all mumbling. Lines that have their own voice-over audio are left to StoryCore.
 - **Project Settings > Plugins > MumbleGen StoryCore**: auto link, voices per speaker id, moods per line style, player lines.
 
-## SynthVox bridge (Extras)
+## SynthVox bridge (separate download)
 
-`Extras/MumbleGenSynthVox` lets a speaker use real SynthVox speech. Copy the folder into `Plugins` (next to `MumbleGen` and `SynthVox`) and enable it.
+`MumbleGenSynthVox` is a small separate plugin that lets a speaker use real SynthVox speech. It is for Unreal Engine 5.8 only and is not part of this package: get it from [Add-on downloads](#add-on-downloads). Copy the folder into your project's `Plugins` folder and enable it. MumbleGen and SynthVox must be installed.
 
 - Add **SynthVox Speech (MumbleGen)** next to a Mumble Speaker, pick a SynthVox voice and call **Say**. In **SynthVox** mode the line is synthesised off the game thread, played, and its audio is analysed into an envelope and a pitch track that drive the speaker: events, subtitles and every visual driver work as with a mumbled line. In **Mumble** mode Say mumbles. Set the mode per speaker, or per line with **Say With Mode**.
 - Speech starts once synthesis has finished (SynthVox needs roughly 0.7 seconds per second of speech on a desktop CPU); **On Speech Ready** fires when it starts.
@@ -148,7 +156,8 @@ A talking speaker uses one audio component and one MetaSound instance; it ticks 
 
 ## Limits
 
-- Win64 and Unreal Engine 5.8 only.
+- Windows (Win64) only; Unreal Engine 5.6, 5.7 and 5.8 (one download per engine version).
+- SynthVox bridge: Unreal Engine 5.8 only. The StoryCore bridge needs StoryCore for the same engine version.
 - No network replication: speech, events and visuals run where Speak is called. Call it on each client that should hear the line.
 - The mouth follows loudness (mouth flap); there is no phoneme or viseme lip sync.
 - Effects are fixed chains inside the voice sources; Effect Amount sets the mix. For other effects, make your own voice source with the same inputs.

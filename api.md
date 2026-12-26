@@ -6,7 +6,6 @@ title: MumbleGen API reference
 [Home](./) · [API reference](api.html) · Support: [Discord](https://discord.gg/VNmNpzVAEB)
 
 ---
-
 Generated from the doc comments of the public headers. The same text is the tooltip of the Blueprint node or property.
 
 # MumbleGen (runtime module)
@@ -387,7 +386,7 @@ Everything the MumbleGen Studio window edits (Tools > MumbleGen Studio).
 The MumbleGen Studio window: type a line, pick a voice and mood, play it, export it, batch export, make sample sets.
 
 
-# MumbleGenStoryCore (Extras bridge)
+# MumbleGenStoryCore (bridge, separate download)
 
 ## MumbleStoryCoreLink.h
 
@@ -413,7 +412,7 @@ Connects StoryCore dialogue to MumbleGen. When a dialogue line starts, its speak
 - **Property** `FMumbleStoryLineMumbled OnLineMumbled`: A line started mumbling.
 - **Function** `void HandleLineStarted(UStoryDialogueInstance* Dialogue, const FStoryDialogueLine& Line)`: Ticks the link (auto link, line end countdown). Public for tests and custom loops.
 
-# MumbleGenSynthVox (Extras bridge)
+# MumbleGenSynthVox (bridge, separate download)
 
 ## SynthVoxSpeechComponent.h
 
